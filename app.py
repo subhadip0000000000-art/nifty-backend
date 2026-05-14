@@ -1,9 +1,19 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import pandas as pd
 import joblib
 
-app = FastAPI()
+app = FastAPI() 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://financier-pro-ten.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Load trained model
 model = joblib.load("nifty_trading_model.pkl")
